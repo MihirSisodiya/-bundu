@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>For My Bundu 💌</title>
+<style>
+:root{--bg1:#fff1f3;--bg2:#ffd9e0;--card:#ffffff;--text:#4a1f2b;--muted:#8a5563;--accent:#e0245e;--accent2:#ff6b8b;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#2a1018;--bg2:#4a1a2a;--card:#3a1621;--text:#ffe8ee;--muted:#e3aebb;--accent:#ff6b8b;--accent2:#ff9db3;color-scheme:dark}}
+:root[data-theme="dark"]{--bg1:#2a1018;--bg2:#4a1a2a;--card:#3a1621;--text:#ffe8ee;--muted:#e3aebb;--accent:#ff6b8b;--accent2:#ff9db3;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:linear-gradient(160deg,var(--bg1),var(--bg2));color:var(--text);font-family:Georgia,'Times New Roman',serif;display:flex;justify-content:center;padding:24px 16px;overflow-x:hidden}
+.card{position:relative;z-index:2;max-width:520px;width:100%;background:var(--card);border-radius:24px;padding:32px 26px;box-shadow:0 12px 40px rgba(224,36,94,.18);text-align:center;align-self:center}
+.big{font-size:56px;margin:0}
+h1{font-size:30px;margin:8px 0 4px;color:var(--accent)}
+.sub{color:var(--muted);font-style:italic;margin:0 0 20px}
+p{line-height:1.7;font-size:17px;margin:14px 0}
+.promise{list-style:none;padding:0;margin:18px 0;text-align:left}
+.promise li{background:var(--bg1);border-radius:14px;padding:12px 14px;margin:8px 0;font-size:16px}
+button{font:inherit;font-size:18px;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent2));border:0;border-radius:999px;padding:14px 28px;cursor:pointer;margin-top:12px;box-shadow:0 6px 18px rgba(224,36,94,.35)}
+button:active{transform:scale(.97)}
+#surprise{display:none;animation:pop .6s ease}
+#surprise.show{display:block}
+.sign{margin-top:22px;font-size:20px;color:var(--accent)}
+.heart{position:fixed;bottom:-40px;z-index:1;pointer-events:none;animation:rise linear forwards}
+@keyframes rise{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+@keyframes pop{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
+.reason{background:var(--bg1);border:2px dashed var(--accent2);border-radius:16px;padding:16px;margin:14px 0 4px;min-height:64px;display:flex;align-items:center;justify-content:center;font-size:18px;animation:pop .4s ease}
+.count{color:var(--muted);font-size:14px;margin:6px 0 0}
+.ghost{background:var(--bg1);color:var(--accent);box-shadow:none;border:2px solid var(--accent2);font-size:16px;padding:10px 22px}
+.acts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:14px;min-height:60px}
+.acts button{margin-top:0}
+#no{transition:transform .25s ease}
+.tapheart{position:fixed;z-index:3;pointer-events:none;font-size:26px;animation:rise 1.6s ease-out forwards}
+.reply{margin-top:26px;border-top:2px dashed var(--accent2);padding-top:20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
+.chip{font:inherit;font-size:15px;background:var(--bg1);color:var(--text);border:2px solid var(--accent2);border-radius:999px;padding:8px 14px;box-shadow:none;margin:0}
+textarea{width:100%;font:inherit;font-size:16px;color:var(--text);background:var(--bg1);border:2px solid var(--accent2);border-radius:14px;padding:12px;min-height:84px;resize:vertical}
+.send{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.send a{font-size:17px;color:#fff;text-decoration:none;background:linear-gradient(135deg,var(--accent),var(--accent2));border-radius:999px;padding:12px 22px;box-shadow:0 6px 18px rgba(224,36,94,.35)}
+.send a.alt{background:var(--bg1);color:var(--accent);border:2px solid var(--accent2);box-shadow:none}
+</style>
+</head>
+<body>
+<main class="card">
+  <p class="big">💌</p>
+  <h1>My dear Bundu,</h1>
+  <p class="sub">this page is just for you</p>
+
+  <p>I know you’re upset with me, and you have every right to be. I’m truly sorry for hurting you. You are the most precious person in my life, and the last thing I want is to see you angry or sad.</p>
+
+  <p>I made this little page because words in a text felt too small for how much you mean to me.</p>
+
+  <ul class="promise">
+    <li>🌸 I will listen to you, really listen.</li>
+    <li>🤝 I will do better, starting today.</li>
+    <li>☕ I will make it up to you, with a hug and your favourite treat.</li>
+  </ul>
+
+  <p class="count">Tap the button to see why I love you 💖</p>
+  <div id="reason" class="reason">Tap below and I’ll tell you 😊</div>
+  <button id="why" class="ghost">Why I love you 💕</button>
+
+  <p style="margin-top:26px">So… can you forgive me?</p>
+  <div class="acts" id="acts">
+    <button id="btn">Yes, I forgive you 🥰</button>
+    <button id="no" class="ghost">Still angry 😤</button>
+  </div>
+
+  <div id="surprise">
+    <p style="font-size:20px;margin-top:26px">Thank you, my love. 🥰</p>
+    <p>You make my life brighter every single day. I love you more than words can say, today and always.</p>
+    <p class="sign">Forever yours ❤️</p>
+    <div class="reply">
+      <p style="margin-top:0">Write me back? I’m waiting 💌</p>
+      <div class="chips">
+        <button class="chip" type="button">I forgive you ❤️</button>
+        <button class="chip" type="button">Let’s talk tonight 🥺</button>
+        <button class="chip" type="button">Chocolate first 🍫😤</button>
+        <button class="chip" type="button">I love you too 🥰</button>
+      </div>
+      <textarea id="msg" placeholder="Type your reply here…"></textarea>
+      <div class="send">
+        <a id="wa" href="#" target="_blank" rel="noopener">Send on WhatsApp 💬</a>
+        <a id="sms" class="alt" href="#">Send as SMS ✉️</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+(function(){
+  var btn=document.getElementById('btn'),s=document.getElementById('surprise');
+  var icons=['❤️','💖','💕','🌹','💗','✨'];
+  function heart(){
+    var h=document.createElement('div');
+    h.className='heart';
+    h.textContent=icons[Math.floor(Math.random()*icons.length)];
+    h.style.left=Math.random()*95+'vw';
+    h.style.fontSize=(18+Math.random()*26)+'px';
+    h.style.animationDuration=(4+Math.random()*4)+'s';
+    document.body.appendChild(h);
+    setTimeout(function(){h.remove()},8500);
+  }
+  for(var i=0;i<8;i++)setTimeout(heart,i*500);
+  setInterval(heart,900);
+  var reasons=['Your smile lights up my whole day 😊','You care for everyone around you 💗','You make our house feel like home 🏡','Your laugh is my favourite sound 🎶','You stay strong, even when it’s hard 💪','You love me, even when I mess up 🥹','Life is simply better with you in it ❤️'];
+  var ri=0,why=document.getElementById('why'),rb=document.getElementById('reason'),cnt=document.querySelector('.count');
+  why.addEventListener('click',function(){
+    rb.textContent=reasons[ri%reasons.length];
+    rb.style.animation='none';void rb.offsetWidth;rb.style.animation='pop .4s ease';
+    ri++;cnt.textContent='Reason '+Math.min(ri,reasons.length)+' of '+reasons.length+' (and so many more…)';
+    why.textContent=ri>=reasons.length?'Again from the start 💕':'Another reason 💕';
+    if(ri>=reasons.length)ri=0;
+    for(var i=0;i<4;i++)setTimeout(heart,i*100);
+  });
+  var no=document.getElementById('no'),tries=0;
+  var labels=['Still angry 😤','Catch me! 😜','Too slow 😝','Okay, okay… 🥺','Pretty please? 🥹'];
+  function dodge(e){
+    if(e&&e.cancelable)e.preventDefault();
+    tries++;
+    no.textContent=labels[tries%labels.length];
+    var x=(Math.random()-.5)*Math.min(240,window.innerWidth-120),y=(Math.random()-.5)*160;
+    no.style.transform='translate('+x+'px,'+y+'px)';
+  }
+  no.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')dodge(e)});
+  no.addEventListener('touchstart',dodge,{passive:false});
+  no.addEventListener('click',function(){btn.click()});
+  document.addEventListener('pointerdown',function(e){
+    var t=document.createElement('div');t.className='tapheart';t.textContent='💖';
+    t.style.left=(e.clientX-13)+'px';t.style.top=(e.clientY-13)+'px';
+    document.body.appendChild(t);setTimeout(function(){t.remove()},1700);
+  });
+  btn.addEventListener('click',function(){
+    s.classList.add('show');
+    document.getElementById('acts').style.display='none';
+    for(var i=0;i<30;i++)setTimeout(heart,i*80);
+    s.scrollIntoView({behavior:'smooth',block:'center'});
+  });
+  var msg=document.getElementById('msg'),wa=document.getElementById('wa'),sms=document.getElementById('sms');
+  function links(){
+    var t=msg.value.trim()||'I read your page 💌❤️';
+    wa.href='https://wa.me/?text='+encodeURIComponent(t);
+    sms.href='sms:?&body='+encodeURIComponent(t);
+  }
+  links();
+  msg.addEventListener('input',links);
+  document.querySelectorAll('.chip').forEach(function(c){
+    c.addEventListener('click',function(){msg.value=c.textContent;links();for(var i=0;i<5;i++)setTimeout(heart,i*90);});
+  });
+})();
+</script>
+</body>
+</html>
